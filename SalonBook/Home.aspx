@@ -1,7 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Home.aspx.cs" Inherits="SalonBook.Home" %>
 
-
-
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head runat="server">
@@ -10,7 +8,6 @@
     <title>الرئيسية — SalonBook</title>
 
     <style>
-        /* ============ عام ============ */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Arial;
@@ -19,8 +16,6 @@
             direction: rtl;
             min-height: 100vh;
         }
-
-        /* ============ شريط التنقل ============ */
         .navbar {
             background: #3E2A1A;
             padding: 0 24px;
@@ -47,16 +42,15 @@
             font-size: 14px;
         }
         .nav-links a:hover { color: #D4A85F; }
-        .menu-btn {
-            display: none;
+        .user-info { color: #E8D9C0; font-size: 13px; }
+        .logout-link {
+            color: #D4A85F !important;
             background: none;
             border: none;
-            color: #D4A85F;
-            font-size: 22px;
             cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
         }
-
-        /* ============ قسم الترحيب ============ */
         .hero {
             background: linear-gradient(135deg, #5C3D24, #3E2A1A);
             padding: 60px 24px;
@@ -79,19 +73,26 @@
         .hero h1 .gold { color: #D4A85F; }
         .hero p { color: #D4C4A8; font-size: 14px; }
 
-        /* ============ الأقسام ============ */
         .section {
             padding: 40px 24px;
             max-width: 1100px;
             margin: 0 auto;
         }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
         .section h2 {
             font-size: 20px;
             font-weight: 600;
-            margin-bottom: 20px;
+        }
+        .salons-count {
+            color: #7a6a4a;
+            font-size: 13px;
         }
 
-        /* ============ بطاقات الصالونات ============ */
         .salon-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -117,6 +118,7 @@
             height: 160px;
             object-fit: cover;
             display: block;
+            background: #E8D5BA;
         }
         .salon-info { padding: 14px 16px; }
         .salon-name {
@@ -137,11 +139,16 @@
         .stars { color: #D4A85F; }
         .available { color: #2d7a3f; }
 
-        /* ============ Responsive ============ */
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: #7a6a4a;
+        }
+        .empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+
         @media (max-width: 768px) {
             .navbar { padding: 0 16px; }
             .nav-links { display: none; }
-            .menu-btn { display: block; }
             .hero { padding: 40px 16px; }
             .hero h1 { font-size: 24px; }
             .section { padding: 24px 16px; }
@@ -151,19 +158,29 @@
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="Home.aspx" class="logo">✂ SALON</a>
-        <div class="nav-links">
-            <a href="Home.aspx">الرئيسية</a>
-            <a href="Login.aspx">دخول</a>
-            <a href="Register.aspx">حساب جديد</a>
-        </div>
-        <button class="menu-btn">☰</button>
-    </nav>
-
     <form id="form1" runat="server">
 
-        <!-- قسم الترحيب -->
+        <nav class="navbar">
+            <a href="Home.aspx" class="logo">✂ SALON</a>
+            <div class="nav-links">
+                <a href="Home.aspx">الرئيسية</a>
+                <a href="Reservation.aspx">مواعيدي</a>
+            </div>
+            <div class="user-info">
+                <asp:Panel ID="pnlGuest" runat="server">
+                    <a href="Login.aspx" style="color:#E8D9C0;text-decoration:none;margin-left:10px;">دخول</a>
+                    <a href="Register.aspx" style="color:#D4A85F;text-decoration:none;">حساب جديد</a>
+                </asp:Panel>
+                <asp:Panel ID="pnlUser" runat="server" Visible="false">
+                    مرحباً، <asp:Label ID="lblUserName" runat="server" Style="color:#D4A85F;font-weight:600;" /> |
+                    <asp:LinkButton ID="btnLogout" runat="server" 
+                                   Text="خروج" 
+                                   OnClick="btnLogout_Click"
+                                   CssClass="logout-link" />
+                </asp:Panel>
+            </div>
+        </nav>
+
         <section class="hero">
             <div class="hero-kicker">نظام حجز المواعيد</div>
             <h1>اختر صالونك المفضل<br/>
@@ -172,52 +189,45 @@
             <p>تصفح أفضل الصالونات في منطقتك واحجز بكل سهولة</p>
         </section>
 
-        <!-- قائمة الصالونات -->
         <section class="section">
-            <h2>الصالونات المتاحة</h2>
-
-            <div class="salon-grid">
-
-                <!-- صالون 1 -->
-                <a href="Services.aspx" class="salon-card">
-                    <img src="Images/salon1.jpg" alt="The Royal Cut" class="salon-image" />
-                    <div class="salon-info">
-                        <div class="salon-name">The Royal Cut</div>
-                        <div class="salon-loc">الرياض — العليا</div>
-                        <div class="salon-meta">
-                            <span class="stars">★★★★★ 4.9</span>
-                            <span class="available">● متاح</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- صالون 2 -->
-                <a href="Services.aspx" class="salon-card">
-                    <img src="Images/salon2.jpg" alt="Classic Blades" class="salon-image" />
-                    <div class="salon-info">
-                        <div class="salon-name">Classic Blades</div>
-                        <div class="salon-loc">الرياض — النزهة</div>
-                        <div class="salon-meta">
-                            <span class="stars">★★★★☆ 4.7</span>
-                            <span class="available">● متاح</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- صالون 3 -->
-                <a href="Services.aspx" class="salon-card">
-                    <img src="Images/salon3.jpg" alt="Gold Studio" class="salon-image" />
-                    <div class="salon-info">
-                        <div class="salon-name">Gold Studio</div>
-                        <div class="salon-loc">الرياض — الملقا</div>
-                        <div class="salon-meta">
-                            <span class="stars">★★★★★ 5.0</span>
-                            <span class="available">● متاح</span>
-                        </div>
-                    </div>
-                </a>
-
+            <div class="section-header">
+                <h2>الصالونات المتاحة</h2>
+                <span class="salons-count">
+                    <asp:Label ID="lblCount" runat="server" Text="0" /> صالون
+                </span>
             </div>
+
+            <asp:Repeater ID="rptSalons" runat="server">
+                <HeaderTemplate>
+                    <div class="salon-grid">
+                </HeaderTemplate>
+                <ItemTemplate>
+                    <a href='Services.aspx?id=<%# Eval("SalonID") %>' class="salon-card">
+                        <img src='<%# Eval("ImagePath") %>' 
+                             onerror="this.src='images/salon1.jpg'"
+                             alt='<%# Eval("SalonName") %>' 
+                             class="salon-image" />
+                        <div class="salon-info">
+                            <div class="salon-name"><%# Eval("SalonName") %></div>
+                            <div class="salon-loc">📍 <%# Eval("Location") %></div>
+                            <div class="salon-meta">
+                                <span class="stars">★★★★★ <%# Eval("Rating") %></span>
+                                <span class="available">● متاح</span>
+                            </div>
+                        </div>
+                    </a>
+                </ItemTemplate>
+                <FooterTemplate>
+                    </div>
+                </FooterTemplate>
+            </asp:Repeater>
+
+            <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🏪</div>
+                    <p>لا توجد صالونات متاحة حالياً</p>
+                </div>
+            </asp:Panel>
         </section>
 
     </form>

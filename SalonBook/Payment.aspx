@@ -8,7 +8,6 @@
     <title>الدفع — SalonBook</title>
 
     <style>
-        /* ============ عام ============ */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Arial;
@@ -17,8 +16,6 @@
             direction: rtl;
             min-height: 100vh;
         }
-
-        /* ============ شريط التنقل ============ */
         .navbar {
             background: #3E2A1A;
             padding: 0 24px;
@@ -29,7 +26,6 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
         .logo {
             color: #D4A85F;
@@ -44,72 +40,36 @@
             margin: 0 12px;
             font-size: 14px;
         }
-        .nav-links a:hover { color: #D4A85F; }
-        .menu-btn {
-            display: none;
+        .user-info { color: #E8D9C0; font-size: 13px; }
+        .logout-link {
+            color: #D4A85F !important;
             background: none;
             border: none;
-            color: #D4A85F;
-            font-size: 22px;
             cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
         }
-
-        /* ============ القسم ============ */
         .section {
             padding: 30px 24px;
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
         }
-
-        /* ============ شريط الخطوات ============ */
-        .steps-bar {
-            display: flex;
-            align-items: center;
-            margin-bottom: 28px;
-        }
-        .step {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
+        .steps-bar { display: flex; align-items: center; margin-bottom: 28px; }
+        .step { display: flex; flex-direction: column; align-items: center; gap: 5px; }
         .step-c {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: #fff;
-            border: 2px solid #E8D5BA;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            color: #aaa;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #fff; border: 2px solid #E8D5BA;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; color: #aaa;
         }
         .step-l { font-size: 11px; color: #aaa; }
-        .step.done .step-c {
-            background: #D4A85F;
-            border-color: #D4A85F;
-            color: #3E2A1A;
-        }
-        .step.active .step-c {
-            border-color: #D4A85F;
-            color: #D4A85F;
-        }
-        .step.done .step-l, .step.active .step-l {
-            color: #3E2A1A;
-            font-weight: 600;
-        }
-        .step-line {
-            flex: 1;
-            height: 1px;
-            background: #E8D5BA;
-            margin: 0 8px;
-            margin-bottom: 16px;
-        }
+        .step.done .step-c { background: #D4A85F; border-color: #D4A85F; color: #3E2A1A; }
+        .step.active .step-c { border-color: #D4A85F; color: #D4A85F; }
+        .step.done .step-l, .step.active .step-l { color: #3E2A1A; font-weight: 600; }
+        .step-line { flex: 1; height: 1px; background: #E8D5BA; margin: 0 8px 16px; }
         .step-line.done { background: #D4A85F; }
 
-        /* ============ الـ Grid ============ */
-        .book-grid {
+        .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
@@ -121,10 +81,9 @@
             color: #5a4a2e;
         }
 
-        /* ============ بطاقات الدفع ============ */
         .pay-card {
             background: #fff;
-            border: 1px solid #E8D5BA;
+            border: 2px solid #E8D5BA;
             border-radius: 10px;
             padding: 14px 16px;
             cursor: pointer;
@@ -134,13 +93,14 @@
             margin-bottom: 10px;
             transition: all 0.2s;
         }
-        .pay-card:hover, .pay-card.selected {
+        .pay-card:hover { border-color: #D4A85F; }
+        .pay-card.selected {
             border-color: #D4A85F;
             background: #FAF4E2;
         }
         .pay-radio {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             border: 2px solid #E8D5BA;
             flex-shrink: 0;
@@ -150,26 +110,23 @@
             border-color: #D4A85F;
         }
         .pay-name {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
+            margin-bottom: 2px;
         }
-        .pay-desc {
-            font-size: 11px;
-            color: #7a6a4a;
-        }
+        .pay-desc { font-size: 12px; color: #7a6a4a; }
 
-        /* ============ ملخص الحجز ============ */
         .summary-box {
             background: #fff;
             border: 1px solid #E8D5BA;
             border-radius: 10px;
-            padding: 16px;
+            padding: 18px;
         }
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
         }
         .summary-row .label { color: #7a6a4a; }
         .divider-line {
@@ -182,17 +139,15 @@
             justify-content: space-between;
             align-items: center;
         }
-        .total-label {
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .total-price {
-            color: #D4A85F;
-            font-size: 18px;
-            font-weight: 700;
-        }
+        .total-label { font-size: 14px; font-weight: 600; }
+        .total-price { color: #D4A85F; font-size: 20px; font-weight: 700; }
 
-        /* ============ زر التأكيد ============ */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+        }
         .btn-gold {
             background: #D4A85F;
             color: #3E2A1A;
@@ -202,37 +157,67 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 18px;
         }
         .btn-gold:hover { background: #B8924E; }
+        .btn-back {
+            background: #fff;
+            color: #5a4a2e;
+            border: 1px solid #E8D5BA;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .msg-error {
+            background: #FAE5E5;
+            color: #B33A3A;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .msg-success {
+            background: #D4E8DA;
+            color: #2d7a3f;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: block;
+        }
 
-        /* ============ Responsive ============ */
         @media (max-width: 768px) {
             .navbar { padding: 0 16px; }
             .nav-links { display: none; }
-            .menu-btn { display: block; }
             .section { padding: 20px 16px; }
-            .book-grid { grid-template-columns: 1fr; }
             .step-l { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="Home.aspx" class="logo">✂ SALON</a>
-        <div class="nav-links">
-            <a href="Home.aspx">الرئيسية</a>
-            <a href="Reservation.aspx">مواعيدي</a>
-        </div>
-        <button class="menu-btn">☰</button>
-    </nav>
-
     <form id="form1" runat="server">
+
+        <nav class="navbar">
+            <a href="Home.aspx" class="logo">✂ SALON</a>
+            <div class="nav-links">
+                <a href="Home.aspx">الرئيسية</a>
+                <a href="Reservation.aspx">مواعيدي</a>
+            </div>
+            <div class="user-info">
+                <asp:Label ID="lblUserName" runat="server" Style="color:#D4A85F;font-weight:600;" /> |
+                <asp:LinkButton ID="btnLogout" runat="server" Text="خروج" 
+                               OnClick="btnLogout_Click" CssClass="logout-link" />
+            </div>
+        </nav>
 
         <section class="section">
 
-            <!-- شريط الخطوات -->
+            <!-- الخطوات -->
             <div class="steps-bar">
                 <div class="step done"><div class="step-c">✓</div><div class="step-l">الخدمة</div></div>
                 <div class="step-line done"></div>
@@ -241,28 +226,39 @@
                 <div class="step active"><div class="step-c">3</div><div class="step-l">الدفع</div></div>
             </div>
 
-            <!-- الـ Grid -->
-            <div class="book-grid">
+            <!-- رسائل -->
+            <asp:Label ID="lblError"   runat="server" CssClass="msg-error"   Visible="false" />
+            <asp:Label ID="lblSuccess" runat="server" CssClass="msg-success" Visible="false" />
+
+            <div class="grid-2">
 
                 <!-- طرق الدفع -->
                 <div>
                     <div class="section-title">طريقة الدفع</div>
 
-                    <div class="pay-card selected">
+                    <asp:LinkButton ID="lnkCash" runat="server"
+                                   OnClick="lnkCash_Click"
+                                   CssClass="pay-card selected"
+                                   Style="text-decoration:none;color:inherit;">
                         <div class="pay-radio"></div>
                         <div>
                             <div class="pay-name">💵 دفع عند الوصول</div>
                             <div class="pay-desc">ادفع نقداً في الصالون</div>
                         </div>
-                    </div>
+                    </asp:LinkButton>
 
-                    <div class="pay-card">
+                    <asp:LinkButton ID="lnkCard" runat="server"
+                                   OnClick="lnkCard_Click"
+                                   CssClass="pay-card"
+                                   Style="text-decoration:none;color:inherit;">
                         <div class="pay-radio"></div>
                         <div>
                             <div class="pay-name">💳 بطاقة / مدى</div>
                             <div class="pay-desc">ادفع إلكترونياً الآن</div>
                         </div>
-                    </div>
+                    </asp:LinkButton>
+
+                    <asp:HiddenField ID="hdnPaymentMethod" runat="server" Value="Cash" />
                 </div>
 
                 <!-- ملخص الحجز -->
@@ -271,34 +267,37 @@
                     <div class="summary-box">
                         <div class="summary-row">
                             <span class="label">الصالون</span>
-                            <span>The Royal Cut</span>
+                            <span><asp:Label ID="lblSalonName" runat="server" /></span>
                         </div>
                         <div class="summary-row">
                             <span class="label">الخدمة</span>
-                            <span>قص الشعر</span>
+                            <span><asp:Label ID="lblServiceName" runat="server" /></span>
                         </div>
                         <div class="summary-row">
                             <span class="label">التاريخ</span>
-                            <span>السبت 19 أبريل</span>
+                            <span><asp:Label ID="lblDate" runat="server" /></span>
                         </div>
                         <div class="summary-row">
                             <span class="label">الوقت</span>
-                            <span>11:00 ص</span>
+                            <span><asp:Label ID="lblTime" runat="server" /></span>
                         </div>
-
                         <div class="divider-line"></div>
-
                         <div class="total-row">
                             <span class="total-label">الإجمالي</span>
-                            <span class="total-price">45 ر.س</span>
+                            <span class="total-price"><asp:Label ID="lblTotal" runat="server" /> ر.س</span>
                         </div>
                     </div>
                 </div>
 
             </div>
 
-            <!-- زر التأكيد -->
-            <asp:Button ID="btnConfirm" runat="server" Text="تأكيد الحجز" CssClass="btn-gold" />
+            <div class="actions">
+                <a href="javascript:history.back()" class="btn-back">← رجوع</a>
+                <asp:Button ID="btnConfirm" runat="server" 
+                           Text="تأكيد الحجز ✓" 
+                           CssClass="btn-gold"
+                           OnClick="btnConfirm_Click" />
+            </div>
 
         </section>
 

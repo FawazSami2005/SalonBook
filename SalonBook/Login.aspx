@@ -187,29 +187,42 @@
                 <!-- رسالة خطأ -->
                 <asp:Label ID="lblMsg" runat="server" CssClass="msg-error" Visible="false" />
 
-                <!-- البريد -->
-                <div class="field">
-                    <label>البريد الإلكتروني</label>
-                    <asp:TextBox ID="txtEmail" runat="server" CssClass="input" 
-                                 TextMode="Email" placeholder="example@email.com" />
-                    <asp:RequiredFieldValidator ControlToValidate="txtEmail"
-                        ErrorMessage="البريد مطلوب" CssClass="val-err"
-                        Display="Dynamic" runat="server" />
-                </div>
+             <!-- البريد -->
+<div class="field">
+    <label>البريد الإلكتروني</label>
+    <asp:TextBox ID="txtEmail" runat="server" CssClass="input"
+                 TextMode="Email" placeholder="example@email.com" />
+    
+    <asp:RequiredFieldValidator ControlToValidate="txtEmail"
+        ErrorMessage="البريد مطلوب" CssClass="val-err"
+        Display="Dynamic" runat="server" />
+    
+    <asp:RegularExpressionValidator ControlToValidate="txtEmail"
+        ErrorMessage="صيغة البريد غير صحيحة"
+        ValidationExpression="^[\w\.\-]+@[\w\-]+\.[\w\.\-]+$"
+        CssClass="val-err" Display="Dynamic" runat="server" />
+</div>
 
                 <!-- كلمة المرور -->
-                <div class="field">
-                    <label>كلمة المرور</label>
-                    <asp:TextBox ID="txtPassword" runat="server" CssClass="input"
-                                 TextMode="Password" placeholder="••••••••" />
-                    <asp:RequiredFieldValidator ControlToValidate="txtPassword"
-                        ErrorMessage="كلمة المرور مطلوبة" CssClass="val-err"
-                        Display="Dynamic" runat="server" />
-                </div>
+<div class="field">
+    <label>كلمة المرور</label>
+    <asp:TextBox ID="txtPassword" runat="server" CssClass="input"
+                 TextMode="Password" placeholder="••••••••" />
+    
+    <asp:RequiredFieldValidator ControlToValidate="txtPassword"
+        ErrorMessage="كلمة المرور مطلوبة" CssClass="val-err"
+        Display="Dynamic" runat="server" />
+    
+    <asp:RegularExpressionValidator ControlToValidate="txtPassword"
+        ErrorMessage="كلمة المرور يجب أن تكون بين 6 و 16 حرفاً"
+        ValidationExpression="^.{6,16}$"
+        CssClass="val-err" Display="Dynamic" runat="server" />
+</div>
 
-                <!-- زر الدخول -->
-                <asp:Button ID="btnLogin" runat="server" Text="دخول" CssClass="btn-gold" />
-
+              <asp:Button ID="btnLogin" runat="server" 
+            Text="دخول" 
+            CssClass="btn-gold"
+            OnClick="btnLogin_Click" />
                 <!-- رابط التسجيل -->
                 <p class="auth-link">
                     ليس لديك حساب؟

@@ -8,7 +8,6 @@
     <title>مواعيدي — SalonBook</title>
 
     <style>
-        /* ============ عام ============ */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Arial;
@@ -17,8 +16,6 @@
             direction: rtl;
             min-height: 100vh;
         }
-
-        /* ============ شريط التنقل ============ */
         .navbar {
             background: #3E2A1A;
             padding: 0 24px;
@@ -29,7 +26,6 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
         .logo {
             color: #D4A85F;
@@ -44,17 +40,17 @@
             margin: 0 12px;
             font-size: 14px;
         }
-        .nav-links a:hover { color: #D4A85F; }
-        .menu-btn {
-            display: none;
+        .nav-links a.active { color: #D4A85F; }
+        .user-info { color: #E8D9C0; font-size: 13px; }
+        .logout-link {
+            color: #D4A85F !important;
             background: none;
             border: none;
-            color: #D4A85F;
-            font-size: 22px;
             cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
         }
 
-        /* ============ القسم ============ */
         .section {
             padding: 30px 24px;
             max-width: 900px;
@@ -67,8 +63,9 @@
             margin-bottom: 22px;
         }
         .page-title {
-            font-size: 22px;
-            font-weight: 600;
+            font-size: 24px;
+            font-weight: 700;
+            color: #3E2A1A;
         }
         .btn-gold {
             background: #D4A85F;
@@ -84,7 +81,33 @@
         }
         .btn-gold:hover { background: #B8924E; }
 
-        /* ============ بطاقة الموعد ============ */
+        /* رسالة النجاح */
+        .msg-success {
+            background: #D4E8DA;
+            color: #2d7a3f;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .msg-success .icon {
+            background: #2d7a3f;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* بطاقة الموعد */
         .appt-row {
             background: #fff;
             border: 1px solid #E8D5BA;
@@ -99,34 +122,48 @@
             display: flex;
             gap: 14px;
             align-items: center;
+            flex: 1;
         }
         .appt-icon {
-            width: 42px;
-            height: 42px;
+            width: 50px;
+            height: 50px;
             background: #FAF4E2;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 22px;
+            flex-shrink: 0;
         }
-        .appt-name {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 3px;
+        .appt-info { flex: 1; }
+        .appt-salon {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
             color: #2a1f10;
         }
-        .appt-detail {
+        .appt-service {
+            font-size: 13px;
+            color: #5a4a2e;
+            margin-bottom: 3px;
+        }
+        .appt-datetime {
             font-size: 12px;
             color: #7a6a4a;
+            margin-bottom: 2px;
         }
-        .appt-detail-light {
-            font-size: 11px;
-            color: #9a8a6a;
-            margin-top: 2px;
+        .appt-price {
+            font-size: 12px;
+            color: #D4A85F;
+            font-weight: 600;
+        }
+        .appt-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
         }
 
-        /* ============ الشارات ============ */
         .badge {
             display: inline-block;
             padding: 4px 12px;
@@ -134,92 +171,122 @@
             font-size: 11px;
             font-weight: 600;
         }
-        .badge-ok {
-            background: #D4E8DA;
-            color: #2d7a3f;
-        }
-        .badge-wait {
-            background: #F0E2B8;
-            color: #8B6F1F;
-        }
-        .badge-cancel {
+        .badge-confirmed { background: #D4E8DA; color: #2d7a3f; }
+        .badge-pending   { background: #F0E2B8; color: #8B6F1F; }
+        .badge-cancelled { background: #FAE5E5; color: #B33A3A; }
+
+        .btn-cancel {
             background: #FAE5E5;
             color: #B33A3A;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
         }
-        .appt-cancelled { opacity: 0.6; }
+        .btn-cancel:hover { background: #F5C5C5; }
 
-        /* ============ Responsive ============ */
+        /* حالة فاضية */
+        .empty-state {
+            background: #fff;
+            border: 1px solid #E8D5BA;
+            border-radius: 12px;
+            padding: 60px 24px;
+            text-align: center;
+        }
+        .empty-icon { font-size: 48px; margin-bottom: 12px; }
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #3E2A1A;
+        }
+        .empty-desc {
+            font-size: 13px;
+            color: #7a6a4a;
+            margin-bottom: 18px;
+        }
+
         @media (max-width: 768px) {
             .navbar { padding: 0 16px; }
             .nav-links { display: none; }
-            .menu-btn { display: block; }
             .section { padding: 20px 16px; }
-            .appt-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
+            .appt-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .appt-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="Home.aspx" class="logo">✂ SALON</a>
-        <div class="nav-links">
-            <a href="Home.aspx">الرئيسية</a>
-            <a href="Reservation.aspx">مواعيدي</a>
-        </div>
-        <button class="menu-btn">☰</button>
-    </nav>
-
     <form id="form1" runat="server">
 
+        <nav class="navbar">
+            <a href="Home.aspx" class="logo">✂ SALON</a>
+            <div class="nav-links">
+                <a href="Home.aspx">الرئيسية</a>
+                <a href="Reservation.aspx" class="active">مواعيدي</a>
+            </div>
+            <div class="user-info">
+                <asp:Label ID="lblUserName" runat="server" Style="color:#D4A85F;font-weight:600;" /> |
+                <asp:LinkButton ID="btnLogout" runat="server" Text="خروج" 
+                               OnClick="btnLogout_Click" CssClass="logout-link" />
+            </div>
+        </nav>
+
         <section class="section">
+
+            <!-- رسالة نجاح الحجز -->
+            <asp:Panel ID="pnlSuccess" runat="server" Visible="false">
+                <div class="msg-success">
+                    <div class="icon">✓</div>
+                    <div>
+                        <strong>تم تأكيد حجزك بنجاح!</strong>
+                        <div style="font-size:12px;margin-top:2px;">يمكنك متابعة موعدك من القائمة أدناه</div>
+                    </div>
+                </div>
+            </asp:Panel>
 
             <div class="header-row">
                 <h1 class="page-title">مواعيدي</h1>
                 <a href="Home.aspx" class="btn-gold">+ حجز جديد</a>
             </div>
 
-            <!-- موعد مؤكد -->
-            <div class="appt-row">
-                <div class="appt-left">
-                    <div class="appt-icon">💈</div>
-                    <div>
-                        <div class="appt-name">The Royal Cut</div>
-                        <div class="appt-detail">قص الشعر • السبت 19 أبريل 2026</div>
-                        <div class="appt-detail-light">11:00 ص • 45 ر.س</div>
+            <!-- قائمة المواعيد -->
+            <asp:Repeater ID="rptReservations" runat="server" 
+                          OnItemCommand="rptReservations_ItemCommand">
+                <ItemTemplate>
+                    <div class="appt-row">
+                        <div class="appt-left">
+                            <div class="appt-icon">💈</div>
+                            <div class="appt-info">
+                                <div class="appt-salon"><%# Eval("SalonName") %></div>
+                                <div class="appt-service"><%# Eval("ServiceName") %></div>
+                                <div class="appt-datetime">
+                                    📅 <%# FormatDate(Eval("SlotDate")) %> • 🕐 <%# FormatTime(Eval("SlotTime")) %>
+                                </div>
+                                <div class="appt-price"><%# Eval("TotalPrice", "{0:F2}") %> ر.س</div>
+                            </div>
+                        </div>
+                        <div class="appt-right">
+                            <span class='<%# GetStatusClass(Eval("Status")) %>'>
+                                <%# GetStatusText(Eval("Status")) %>
+                            </span>
+                            <%# CanCancel(Eval("Status")) ? GetCancelButton(Eval("ReservationID")) : "" %>
+                        </div>
                     </div>
-                </div>
-                <span class="badge badge-ok">مؤكد</span>
-            </div>
+                </ItemTemplate>
+            </asp:Repeater>
 
-            <!-- موعد قيد الانتظار -->
-            <div class="appt-row">
-                <div class="appt-left">
-                    <div class="appt-icon">✂</div>
-                    <div>
-                        <div class="appt-name">Classic Blades</div>
-                        <div class="appt-detail">قص + لحية • الإثنين 7 أبريل 2026</div>
-                        <div class="appt-detail-light">2:00 م • 65 ر.س</div>
-                    </div>
+            <!-- حالة فاضية -->
+            <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                <div class="empty-state">
+                    <div class="empty-icon">📅</div>
+                    <div class="empty-title">لا توجد مواعيد بعد</div>
+                    <div class="empty-desc">احجز موعدك الأول وابدأ الاستفادة من خدماتنا</div>
+                    <a href="Home.aspx" class="btn-gold">تصفح الصالونات</a>
                 </div>
-                <span class="badge badge-wait">قيد الانتظار</span>
-            </div>
-
-            <!-- موعد ملغي -->
-            <div class="appt-row appt-cancelled">
-                <div class="appt-left">
-                    <div class="appt-icon">🏪</div>
-                    <div>
-                        <div class="appt-name">Gold Studio</div>
-                        <div class="appt-detail">حلاقة بالموس • السبت 1 مارس 2026</div>
-                        <div class="appt-detail-light">10:00 ص • 40 ر.س</div>
-                    </div>
-                </div>
-                <span class="badge badge-cancel">ملغي</span>
-            </div>
+            </asp:Panel>
 
         </section>
 

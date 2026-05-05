@@ -8,7 +8,6 @@
     <title>الخدمات — SalonBook</title>
 
     <style>
-        /* ============ عام ============ */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Segoe UI', Tahoma, Arial;
@@ -17,8 +16,6 @@
             direction: rtl;
             min-height: 100vh;
         }
-
-        /* ============ شريط التنقل ============ */
         .navbar {
             background: #3E2A1A;
             padding: 0 24px;
@@ -29,7 +26,6 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
         .logo {
             color: #D4A85F;
@@ -44,34 +40,65 @@
             margin: 0 12px;
             font-size: 14px;
         }
-        .nav-links a:hover { color: #D4A85F; }
-        .menu-btn {
-            display: none;
+        .user-info { color: #E8D9C0; font-size: 13px; }
+        .logout-link {
+            color: #D4A85F !important;
             background: none;
             border: none;
-            color: #D4A85F;
-            font-size: 22px;
             cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
         }
 
-        /* ============ القسم العام ============ */
         .section {
             padding: 30px 24px;
             max-width: 900px;
             margin: 0 auto;
         }
-        .page-title {
+        .back-link {
+            display: inline-block;
+            color: #7a6a4a;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .back-link:hover { color: #D4A85F; }
+        .salon-header {
+            background: #fff;
+            border: 1px solid #E8D5BA;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        .salon-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #E8D5BA;
+        }
+        .salon-name {
             font-size: 22px;
-            font-weight: 600;
+            font-weight: 700;
+            color: #3E2A1A;
             margin-bottom: 4px;
         }
-        .page-sub {
-            color: #7a6a4a;
+        .salon-location {
             font-size: 13px;
-            margin-bottom: 22px;
+            color: #7a6a4a;
+            margin-bottom: 6px;
         }
+        .salon-rating { color: #D4A85F; font-size: 12px; }
 
-        /* ============ بطاقات الخدمات ============ */
+        .page-sub {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #3E2A1A;
+        }
         .svc-row {
             background: #fff;
             border: 1px solid #E8D5BA;
@@ -92,7 +119,6 @@
             font-size: 15px;
             font-weight: 600;
             margin-bottom: 4px;
-            color: #2a1f10;
         }
         .svc-desc {
             font-size: 12px;
@@ -127,92 +153,90 @@
         }
         .btn-sm:hover { background: #B8924E; }
 
-        /* ============ Responsive ============ */
+        .empty-state {
+            background: #fff;
+            border: 1px solid #E8D5BA;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            color: #7a6a4a;
+        }
+        .empty-icon { font-size: 36px; margin-bottom: 10px; }
+
         @media (max-width: 768px) {
             .navbar { padding: 0 16px; }
             .nav-links { display: none; }
-            .menu-btn { display: block; }
             .section { padding: 20px 16px; }
-            .svc-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .svc-right {
-                width: 100%;
-                justify-content: space-between;
-            }
+            .svc-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .svc-right { width: 100%; justify-content: space-between; }
+            .salon-header { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="Home.aspx" class="logo">✂ SALON</a>
-        <div class="nav-links">
-            <a href="Home.aspx">الرئيسية</a>
-            <a href="Reservation.aspx">مواعيدي</a>
-        </div>
-        <button class="menu-btn">☰</button>
-    </nav>
-
     <form id="form1" runat="server">
 
+        <nav class="navbar">
+            <a href="Home.aspx" class="logo">✂ SALON</a>
+            <div class="nav-links">
+                <a href="Home.aspx">الرئيسية</a>
+                <a href="Reservation.aspx">مواعيدي</a>
+            </div>
+            <div class="user-info">
+                <asp:Panel ID="pnlGuest" runat="server">
+                    <a href="Login.aspx" style="color:#E8D9C0;text-decoration:none;">دخول</a>
+                </asp:Panel>
+                <asp:Panel ID="pnlUser" runat="server" Visible="false">
+                    <asp:Label ID="lblUserName" runat="server" Style="color:#D4A85F;font-weight:600;" /> |
+                    <asp:LinkButton ID="btnLogout" runat="server" 
+                                   Text="خروج" 
+                                   OnClick="btnLogout_Click"
+                                   CssClass="logout-link" />
+                </asp:Panel>
+            </div>
+        </nav>
+
         <section class="section">
-            <h1 class="page-title">The Royal Cut</h1>
-            <p class="page-sub">اختر الخدمة المطلوبة</p>
 
-            <!-- خدمة 1 -->
-            <div class="svc-row">
-                <div class="svc-info">
-                    <div class="svc-name">قص الشعر</div>
-                    <div class="svc-desc">تصفيف احترافي حسب الطلب</div>
-                    <div class="svc-time">⏱ 30 دقيقة</div>
-                </div>
-                <div class="svc-right">
-                    <span class="svc-price">45 ر.س</span>
-                    <a href="ChooseTime.aspx" class="btn-sm">احجز</a>
+            <a href="Home.aspx" class="back-link">← العودة للصالونات</a>
+
+            <!-- معلومات الصالون -->
+            <div class="salon-header">
+                <asp:Image ID="imgSalon" runat="server" CssClass="salon-img" />
+                <div>
+                    <div class="salon-name"><asp:Label ID="lblSalonName" runat="server" /></div>
+                    <div class="salon-location">📍 <asp:Label ID="lblSalonLocation" runat="server" /></div>
+                    <div class="salon-rating">★ <asp:Label ID="lblSalonRating" runat="server" /></div>
                 </div>
             </div>
 
-            <!-- خدمة 2 -->
-            <div class="svc-row">
-                <div class="svc-info">
-                    <div class="svc-name">قص + لحية</div>
-                    <div class="svc-desc">قص الشعر مع تشكيل اللحية</div>
-                    <div class="svc-time">⏱ 45 دقيقة</div>
-                </div>
-                <div class="svc-right">
-                    <span class="svc-price">65 ر.س</span>
-                    <a href="ChooseTime.aspx" class="btn-sm">احجز</a>
-                </div>
-            </div>
+            <h3 class="page-sub">اختر الخدمة المطلوبة</h3>
 
-            <!-- خدمة 3 -->
-            <div class="svc-row">
-                <div class="svc-info">
-                    <div class="svc-name">حلاقة بالموس الساخن</div>
-                    <div class="svc-desc">تجربة كلاسيكية راقية</div>
-                    <div class="svc-time">⏱ 20 دقيقة</div>
-                </div>
-                <div class="svc-right">
-                    <span class="svc-price">40 ر.س</span>
-                    <a href="ChooseTime.aspx" class="btn-sm">احجز</a>
-                </div>
-            </div>
+            <!-- قائمة الخدمات -->
+            <asp:Repeater ID="rptServices" runat="server">
+                <ItemTemplate>
+                    <div class="svc-row">
+                        <div class="svc-info">
+                            <div class="svc-name"><%# Eval("ServiceName") %></div>
+                            <div class="svc-desc"><%# Eval("Description") %></div>
+                            <div class="svc-time">⏱ <%# Eval("Duration") %> دقيقة</div>
+                        </div>
+                        <div class="svc-right">
+                            <span class="svc-price"><%# Eval("Price", "{0:F2}") %> ر.س</span>
+                            <a href='ChooseTime.aspx?sid=<%# Eval("SalonID") %>&svc=<%# Eval("ServiceID") %>' 
+                               class="btn-sm">احجز</a>
+                        </div>
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
 
-            <!-- خدمة 4 -->
-            <div class="svc-row">
-                <div class="svc-info">
-                    <div class="svc-name">قصة كلاسيك</div>
-                    <div class="svc-desc">قصة تقليدية أنيقة</div>
-                    <div class="svc-time">⏱ 25 دقيقة</div>
+            <asp:Panel ID="pnlEmpty" runat="server" Visible="false">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>لا توجد خدمات متاحة في هذا الصالون</p>
                 </div>
-                <div class="svc-right">
-                    <span class="svc-price">35 ر.س</span>
-                    <a href="ChooseTime.aspx" class="btn-sm">احجز</a>
-                </div>
-            </div>
+            </asp:Panel>
 
         </section>
 
