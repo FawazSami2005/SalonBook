@@ -51,6 +51,15 @@ namespace SalonBook
         protected global::System.Web.UI.WebControls.Panel pnlSuccess;
 
         /// <summary>
+        /// lblCancelMsg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblCancelMsg;
+
+        /// <summary>
         /// rptReservations control.
         /// </summary>
         /// <remarks>

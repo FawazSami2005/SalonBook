@@ -38,7 +38,7 @@ namespace SalonBook
             SalonDAL dal = new SalonDAL();
             DataTable dt = dal.GetAllApprovedSalons();
 
-            lblCount.Text = dt.Rows.Count.ToString();
+            lblUserName.Text = dt.Rows.Count.ToString();
 
             if (dt.Rows.Count > 0)
             {
@@ -58,6 +58,13 @@ namespace SalonBook
             Session.Clear();
             Session.Abandon();
             Response.Redirect("Home.aspx");
+        }
+        public string GetImageStyle(object imagePath)
+        {
+            string path = imagePath?.ToString() ?? "";
+            if (string.IsNullOrEmpty(path))
+                return "";
+            return string.Format("background-image: url('{0}');", path);
         }
     }
 }

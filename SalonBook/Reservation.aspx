@@ -81,7 +81,6 @@
         }
         .btn-gold:hover { background: #B8924E; }
 
-        /* رسالة النجاح */
         .msg-success {
             background: #D4E8DA;
             color: #2d7a3f;
@@ -106,8 +105,17 @@
             font-size: 14px;
             flex-shrink: 0;
         }
+        .msg-info {
+            background: #D4E8DA;
+            color: #2d7a3f;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            display: block;
+        }
 
-        /* بطاقة الموعد */
         .appt-row {
             background: #fff;
             border: 1px solid #E8D5BA;
@@ -179,7 +187,7 @@
             background: #FAE5E5;
             color: #B33A3A;
             border: none;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 6px;
             font-size: 11px;
             font-weight: 600;
@@ -187,7 +195,6 @@
         }
         .btn-cancel:hover { background: #F5C5C5; }
 
-        /* حالة فاضية */
         .empty-state {
             background: #fff;
             border: 1px solid #E8D5BA;
@@ -247,6 +254,9 @@
                 </div>
             </asp:Panel>
 
+            <!-- رسالة الإلغاء -->
+            <asp:Label ID="lblCancelMsg" runat="server" CssClass="msg-info" Visible="false" />
+
             <div class="header-row">
                 <h1 class="page-title">مواعيدي</h1>
                 <a href="Home.aspx" class="btn-gold">+ حجز جديد</a>
@@ -272,7 +282,13 @@
                             <span class='<%# GetStatusClass(Eval("Status")) %>'>
                                 <%# GetStatusText(Eval("Status")) %>
                             </span>
-                            <%# CanCancel(Eval("Status")) ? GetCancelButton(Eval("ReservationID")) : "" %>
+                            <asp:Button runat="server" 
+                                       Text="✕ إلغاء" 
+                                       CssClass="btn-cancel"
+                                       CommandName="CancelRes"
+                                       CommandArgument='<%# Eval("ReservationID") %>'
+                                       Visible='<%# Eval("Status").ToString() != "Cancelled" %>'
+                                       OnClientClick="return confirm('هل تريد إلغاء هذا الحجز؟');" />
                         </div>
                     </div>
                 </ItemTemplate>

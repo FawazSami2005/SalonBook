@@ -1,14 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-
-
 using System.Data;
-
-
 
 namespace SalonBook.Owner
 {
@@ -39,8 +30,6 @@ namespace SalonBook.Owner
         private void LoadDashboard()
         {
             int ownerId = (int)Session["UserID"];
-
-            // عرض اسم المستخدم
             lblUserName.Text = Session["UserName"].ToString();
 
             // جلب SalonID
@@ -49,10 +38,10 @@ namespace SalonBook.Owner
 
             if (salonId == 0)
             {
-                // لا يوجد صالون لهذا المستخدم
                 lblSalonName.Text = "لا يوجد صالون مسجّل";
                 lblSalonLoc.Text = "—";
                 lblSalonDesc.Text = "يرجى التواصل مع الإدارة";
+                btnDeleteSalon.Visible = false;
                 return;
             }
 
@@ -78,16 +67,50 @@ namespace SalonBook.Owner
                     lblApproval.CssClass = "approval-badge pending";
                 }
             }
+        }
 
-            // جلب الإحصائيات
-            DataRow stats = salonDal.GetSalonById(salonId);
-            if (stats != null)
+        // ⭐ حذف الصالون مع كل البيانات + حذف حساب Owner
+        protected void btnDeleteSalon_Click(object sender, EventArgs e)
+        {
+            try
             {
-                lblTotalBookings.Text = stats["TotalBookings"].ToString();
-                lblConfirmed.Text = stats["Confirmed"].ToString();
-                lblPending.Text = stats["Pending"].ToString();
-                lblRevenue.Text = stats["Revenue"].ToString();
-                lblServicesCount.Text = stats["ServicesCount"].ToString();
+                int ownerId = (int)Session["UserID"];
+
+                // جلب SalonID
+                UserDAL userDal = new UserDAL();
+                int salonId = userDal.GetSalonIdByOwner(ownerId);
+
+                if (salonId == 0)
+                {
+                    Response.Redirect("~/Login.aspx");
+                    return;
+                }
+
+                SalonDAL salonDal = new SalonDAL();
+
+                // ١. حذف الصالون مع كل البيانات المرتبطة
+                bool deleted = salonDal.DeleteSalonWithAllData(salonId);
+
+                if (deleted)
+                {
+                    // ٢. حذف حساب المستخدم
+                    salonDal.DeleteUser(ownerId);
+
+                    // ٣. تنظيف Session
+                    Session.Clear();
+                    Session.Abandon();
+
+                    // ٤. التوجيه للصفحة الرئيسية
+                    Response.Redirect("~/Home.aspx");
+                }
+                else
+                {
+                    lblSalonName.Text = "حدث خطأ في الحذف، حاول مرة أخرى";
+                }
+            }
+            catch (Exception ex)
+            {
+                lblSalonName.Text = "خطأ: " + ex.Message;
             }
         }
 

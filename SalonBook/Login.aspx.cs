@@ -13,45 +13,66 @@ namespace SalonBook
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // لو المستخدم مسجل دخول، وجّهه للرئيسية
+            // لو المستخدم مسجل دخول بالفعل، وجّهه حسب دوره
             if (Session["UserID"] != null)
-                Response.Redirect("Home.aspx");
+            {
+                RedirectByRole(Session["UserRole"].ToString());
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+            // ١. أخذ القيم
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text.Trim();
 
-            // التحقق من البيانات
+            // ٢. التحقق من البيانات
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
-                ShowError("الرجاء تعبئة البريد وكلمة المرور");
+                ShowError("الرجاء إدخال البريد وكلمة المرور");
                 return;
             }
 
-            // محاولة تسجيل الدخول
-            UserDAL dal = new UserDAL();
-            UserModel user = dal.Login(email, password);
-
-            if (user != null)
+            try
             {
-                // تسجيل دخول ناجح — حفظ في Session
-                Session["UserID"] = user.UserID;
-                Session["UserName"] = user.FullName;
-                Session["UserRole"] = user.Role;
+                // ٣. محاولة تسجيل الدخول
+                UserDAL dal = new UserDAL();
+                UserModel user = dal.Login(email, password);
 
-                // التوجيه حسب الدور
-                if (user.Role == "Admin")
-                    Response.Redirect("Admin/Dashboard.aspx");
-                else if (user.Role == "Owner")
-                    Response.Redirect("Owner/Dashboard.aspx");
+                if (user != null)
+                {
+                    // نجح الدخول → احفظ في Session
+                    Session["UserID"] = user.UserID;
+                    Session["UserName"] = user.FullName;
+                    Session["UserRole"] = user.Role;
+
+                    // وجّه حسب الدور
+                    RedirectByRole(user.Role);
+                }
                 else
-                    Response.Redirect("Home.aspx");
+                {
+                    ShowError("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+                }
             }
-            else
+            catch (Exception ex)
             {
-                ShowError("البريد أو كلمة المرور غير صحيحة");
+                ShowError("خطأ: " + ex.Message);
+            }
+        }
+
+        private void RedirectByRole(string role)
+        {
+            switch (role)
+            {
+                case "Admin":
+                    Response.Redirect("Admin/Dashboard.aspx");
+                    break;
+                case "Owner":
+                    Response.Redirect("Owner/Dashboard.aspx");
+                    break;
+                default:
+                    Response.Redirect("Home.aspx");
+                    break;
             }
         }
 

@@ -42,42 +42,6 @@ namespace SalonBook.Owner
         protected global::System.Web.UI.WebControls.LinkButton btnLogout;
 
         /// <summary>
-        /// lblTotalBookings control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTotalBookings;
-
-        /// <summary>
-        /// lblConfirmed control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblConfirmed;
-
-        /// <summary>
-        /// lblPending control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPending;
-
-        /// <summary>
-        /// lblRevenue control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblRevenue;
-
-        /// <summary>
         /// lblSalonName control.
         /// </summary>
         /// <remarks>
@@ -114,12 +78,12 @@ namespace SalonBook.Owner
         protected global::System.Web.UI.WebControls.Label lblApproval;
 
         /// <summary>
-        /// lblServicesCount control.
+        /// btnDeleteSalon control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblServicesCount;
+        protected global::System.Web.UI.WebControls.Button btnDeleteSalon;
     }
 }

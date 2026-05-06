@@ -46,7 +46,7 @@ namespace SalonBook
         {
             string sql = @"INSERT INTO Salons (OwnerID, SalonName, Location,
                                               Description, ImagePath, IsApproved)
-                           VALUES (@OwnerID, @Name, @Location, @Desc, @Image, 0);
+                           VALUES (@OwnerID, @Name, @Location, @Desc, @Image, 1);
                            SELECT SCOPE_IDENTITY();";
 
             using (SqlConnection con = DBHelper.GetConnection())
@@ -167,6 +167,90 @@ namespace SalonBook
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+            }
+        }
+        // ===== حذف صالون مع كل المرتبط به =====
+        public bool DeleteSalonWithAllData(int salonId)
+        {
+            using (SqlConnection con = DBHelper.GetConnection())
+            {
+                SqlTransaction trans = con.BeginTransaction();
+
+                try
+                {
+                    // ١. حذف Payments المرتبطة بحجوزات الصالون
+                    string sql1 = @"DELETE FROM Payments 
+                           WHERE ReservationID IN 
+                               (SELECT ReservationID FROM Reservations WHERE SalonID = @SalonID)";
+                    using (SqlCommand cmd = new SqlCommand(sql1, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ٢. حذف Reservations
+                    string sql2 = "DELETE FROM Reservations WHERE SalonID = @SalonID";
+                    using (SqlCommand cmd = new SqlCommand(sql2, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ٣. حذف TimeSlots
+                    string sql3 = "DELETE FROM TimeSlots WHERE SalonID = @SalonID";
+                    using (SqlCommand cmd = new SqlCommand(sql3, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ٤. حذف Services
+                    string sql4 = "DELETE FROM Services WHERE SalonID = @SalonID";
+                    using (SqlCommand cmd = new SqlCommand(sql4, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ٥. حذف Reviews
+                    string sql5 = "DELETE FROM Reviews WHERE SalonID = @SalonID";
+                    using (SqlCommand cmd = new SqlCommand(sql5, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ٦. حذف الصالون نفسه
+                    string sql6 = "DELETE FROM Salons WHERE SalonID = @SalonID";
+                    using (SqlCommand cmd = new SqlCommand(sql6, con, trans))
+                    {
+                        cmd.Parameters.AddWithValue("@SalonID", salonId);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    // ✅ نجاح الكل
+                    trans.Commit();
+                    return true;
+                }
+                catch
+                {
+                    // ❌ فشل → تراجع
+                    trans.Rollback();
+                    return false;
+                }
+            }
+        }
+
+        // ===== حذف المستخدم نفسه (بعد حذف الصالون) =====
+        public bool DeleteUser(int userId)
+        {
+            string sql = "DELETE FROM Users WHERE UserID = @UserID";
+
+            using (SqlConnection con = DBHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
     }

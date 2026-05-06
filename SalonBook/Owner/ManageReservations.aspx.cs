@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Data;
-
+using System.Globalization;
+using System.Web.UI.WebControls;
 
 namespace SalonBook.Owner
 {
@@ -72,25 +68,11 @@ namespace SalonBook.Owner
             hdnFilter.Value = filter;
         }
 
-        protected void btnAll_Click(object sender, EventArgs e)
-        {
-            SetActive("All");
-        }
-
-        protected void btnConfirmed_Click(object sender, EventArgs e)
-        {
-            SetActive("Confirmed");
-        }
-
-        protected void btnPending_Click(object sender, EventArgs e)
-        {
-            SetActive("Pending");
-        }
-
-        protected void btnCancelled_Click(object sender, EventArgs e)
-        {
-            SetActive("Cancelled");
-        }
+        // ========== الفلاتر ==========
+        protected void btnAll_Click(object sender, EventArgs e) { SetActive("All"); }
+        protected void btnConfirmed_Click(object sender, EventArgs e) { SetActive("Confirmed"); }
+        protected void btnPending_Click(object sender, EventArgs e) { SetActive("Pending"); }
+        protected void btnCancelled_Click(object sender, EventArgs e) { SetActive("Cancelled"); }
 
         private void SetActive(string filter)
         {
@@ -110,25 +92,38 @@ namespace SalonBook.Owner
             LoadData(filter);
         }
 
+        // ========== الإجراءات (تأكيد / إلغاء) ==========
         protected void rptReservations_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            int resId = int.Parse(e.CommandArgument.ToString());
-            ReservationDAL dal = new ReservationDAL();
-
-            if (e.CommandName == "Confirm")
+            try
             {
-                dal.UpdateReservationStatus(resId, "Confirmed");
-                lblSuccess.Text = "تم تأكيد الحجز";
+                int resId = int.Parse(e.CommandArgument.ToString());
+                ReservationDAL dal = new ReservationDAL();
+
+                if (e.CommandName == "ConfirmOwner")
+                {
+                    if (dal.UpdateReservationStatus(resId, "Confirmed"))
+                    {
+                        lblSuccess.Text = "✓ تم تأكيد الحجز بنجاح";
+                        lblSuccess.Visible = true;
+                    }
+                }
+                else if (e.CommandName == "CancelOwner")
+                {
+                    if (dal.UpdateReservationStatus(resId, "Cancelled"))
+                    {
+                        lblSuccess.Text = "✓ تم إلغاء الحجز";
+                        lblSuccess.Visible = true;
+                    }
+                }
+
+                LoadData(hdnFilter.Value);
+            }
+            catch (Exception ex)
+            {
+                lblSuccess.Text = "خطأ: " + ex.Message;
                 lblSuccess.Visible = true;
             }
-            else if (e.CommandName == "Cancel")
-            {
-                dal.UpdateReservationStatus(resId, "Cancelled");
-                lblSuccess.Text = "تم إلغاء الحجز";
-                lblSuccess.Visible = true;
-            }
-
-            LoadData(hdnFilter.Value);
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)
@@ -138,20 +133,49 @@ namespace SalonBook.Owner
             Response.Redirect("~/Login.aspx");
         }
 
-        public string GetBadgeClass(string status)
+        // ========== Helpers ==========
+
+        public string FormatDate(object date)
         {
-            if (status == "Confirmed") return "badge badge-confirmed";
-            if (status == "Pending") return "badge badge-pending";
-            if (status == "Cancelled") return "badge badge-cancelled";
-            return "badge";
+            DateTime d = (DateTime)date;
+            string[] days = { "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت" };
+            string[] months = { "يناير","فبراير","مارس","أبريل","مايو","يونيو",
+                                "يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر" };
+            return string.Format("{0} {1} {2}",
+                                days[(int)d.DayOfWeek],
+                                d.Day,
+                                months[d.Month - 1]);
         }
 
-        public string GetBadgeText(string status)
+        public string FormatTime(object time)
         {
-            if (status == "Confirmed") return "مؤكد";
-            if (status == "Pending") return "قيد الانتظار";
-            if (status == "Cancelled") return "ملغي";
-            return status;
+            TimeSpan t = (TimeSpan)time;
+            DateTime dt = DateTime.Today.Add(t);
+            return dt.ToString("h:mm tt", new CultureInfo("ar-SA"));
+        }
+
+        public string GetStatusClass(object status)
+        {
+            string s = status.ToString();
+            switch (s)
+            {
+                case "Confirmed": return "badge badge-confirmed";
+                case "Pending": return "badge badge-pending";
+                case "Cancelled": return "badge badge-cancelled";
+                default: return "badge";
+            }
+        }
+
+        public string GetStatusText(object status)
+        {
+            string s = status.ToString();
+            switch (s)
+            {
+                case "Confirmed": return "✓ مؤكد";
+                case "Pending": return "⏳ قيد الانتظار";
+                case "Cancelled": return "✕ ملغي";
+                default: return s;
+            }
         }
     }
 }

@@ -28,7 +28,7 @@ namespace SalonBook
             }
         }
 
-        // ===== عرض حجوزات مستخدم معين =====
+        // ===== حجوزات مستخدم معين فقط (مهم!) =====
         public DataTable GetReservationsByUser(int userId)
         {
             string sql = @"SELECT r.ReservationID, s.SalonName, sv.ServiceName,
@@ -43,7 +43,9 @@ namespace SalonBook
             using (SqlConnection con = DBHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(sql, con))
             {
+                // ⭐ هذا السطر المهم - يفلتر حسب المستخدم
                 cmd.Parameters.AddWithValue("@UserID", userId);
+
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -51,7 +53,7 @@ namespace SalonBook
             }
         }
 
-        // ===== جلب حجوزات صالون معين (لـ Owner) =====
+        // ===== حجوزات صالون معين (لـ Owner) =====
         public DataTable GetReservationsBySalon(int salonId)
         {
             string sql = @"SELECT r.ReservationID, r.TotalPrice, r.Status, r.CreatedAt,

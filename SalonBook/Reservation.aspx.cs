@@ -1,14 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-
-
 using System.Data;
 using System.Globalization;
-
+using System.Web.UI.WebControls;
 
 namespace SalonBook
 {
@@ -26,7 +19,7 @@ namespace SalonBook
             lblUserName.Text = Session["UserName"].ToString();
 
             // عرض رسالة النجاح لو جاء من Payment
-            if (Request.QueryString["success"] == "1")
+            if (!IsPostBack && Request.QueryString["success"] == "1")
                 pnlSuccess.Visible = true;
 
             if (!IsPostBack)
@@ -46,6 +39,7 @@ namespace SalonBook
                 rptReservations.DataSource = dt;
                 rptReservations.DataBind();
                 pnlEmpty.Visible = false;
+                rptReservations.Visible = true;
             }
             else
             {
@@ -56,16 +50,38 @@ namespace SalonBook
 
         protected void rptReservations_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "CancelReservation")
+            if (e.CommandName == "CancelRes")
             {
                 try
                 {
                     int reservationId = int.Parse(e.CommandArgument.ToString());
+
                     ReservationDAL dal = new ReservationDAL();
-                    dal.CancelReservation(reservationId);
-                    LoadReservations();
+                    bool ok = dal.CancelReservation(reservationId);
+
+                    if (ok)
+                    {
+                        // إخفاء رسالة النجاح من الحجز السابق
+                        pnlSuccess.Visible = false;
+
+                        // إظهار رسالة الإلغاء
+                        lblCancelMsg.Text = "✓ تم إلغاء الحجز بنجاح";
+                        lblCancelMsg.Visible = true;
+
+                        // إعادة تحميل القائمة
+                        LoadReservations();
+                    }
+                    else
+                    {
+                        lblCancelMsg.Text = "لم يتم الإلغاء، حاول مرة أخرى";
+                        lblCancelMsg.Visible = true;
+                    }
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    lblCancelMsg.Text = "خطأ: " + ex.Message;
+                    lblCancelMsg.Visible = true;
+                }
             }
         }
 
@@ -120,21 +136,6 @@ namespace SalonBook
                 case "Cancelled": return "✕ ملغي";
                 default: return s;
             }
-        }
-
-        public bool CanCancel(object status)
-        {
-            string s = status.ToString();
-            return s == "Pending" || s == "Confirmed";
-        }
-
-        public string GetCancelButton(object reservationId)
-        {
-            return string.Format(
-                "<button class='btn-cancel' " +
-                "onclick=\"if(!confirm('هل تريد إلغاء الحجز؟')) return false;\" " +
-                "name='ctl00$rptReservations' " +
-                "value='cancel'>إلغاء</button>");
         }
     }
 }
