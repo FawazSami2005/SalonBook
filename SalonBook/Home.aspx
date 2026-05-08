@@ -12,12 +12,25 @@
         html, body {
             margin: 0;
             padding: 0;
+            height: 100%;
         }
         body {
             font-family: 'Segoe UI', Tahoma, Arial;
             background: #F5EDE0;
             color: #2a1f10;
             direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 100vh;
+        }
+        .section {
+            flex: 1;
         }
 
         /* ====== Navbar ====== */
@@ -324,7 +337,7 @@
             <div class="footer-content">
                 <div class="footer-col">
                     <div class="footer-logo">✂ SALONBOOK</div>
-                    <p>
+                    <p> المشروع للعرض فقط    ,
                         منصة إلكترونية متكاملة لحجز مواعيد الصالونات الرجالية في المملكة العربية السعودية. 
                         نوفر لك تجربة سهلة وسريعة لاختيار الصالون المفضل وحجز موعدك بضغطة زر، 
                         مع إدارة كاملة للمواعيد والخدمات والمدفوعات.
@@ -339,7 +352,7 @@
                     </div>
                     <div class="contact-item">
                         <span class="icon">📞</span>
-                        <span>0501234567</span>
+                        <span>0555555555</span>
                     </div>
                     <div class="contact-item">
                         <span class="icon">📍</span>
