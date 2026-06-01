@@ -196,5 +196,5 @@ This project is for educational and showcase purposes — built as a graduation 
 ---
 
 <p align="center">
-  Built with ☕ and a lot of debugging by <strong>Moteb Alburaik</strong> · 2026
+  Built with ☕ and a lot of debugging by <strong> Fawaz Sami Alshehri </strong> · 2026
 </p>
