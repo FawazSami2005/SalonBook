@@ -139,7 +139,7 @@ TODO: Add screenshots
 ### Steps
 ```bash
 # 1. Clone the repository
-git clone https://github.com/motebibra/SalonBook.git
+git clone https://github.com/FawazSami2005/SalonBook
 
 # 2. Open SalonBook.sln in Visual Studio
 
@@ -173,17 +173,17 @@ This project was a deep-dive beyond classroom material. Skills earned along the 
 
 This is a graduation project from the **Institute of Public Administration (معهد الإدارة العامة)** built by a team of 5 students over **1 month**.
 
-> Lead developer & primary technical contributor: **Moteb Ibrahim Alburaik**
+> Lead developer & primary technical contributor: **Fawaz Sami Alshehri**
 
 ---
 
 ## 📬 Contact · للتواصل
 
-**Moteb Ibrahim Alburaik** · متعب إبراهيم البريك
+**Fawaz Sami Alshehri** · فواز سامي الشهري
 
-- 📧 Email: [motebksa3@gmail.com](mailto:motebksa3@gmail.com)
-- 💼 LinkedIn: motebksa3@gmail.com
-- 🐙 GitHub: [@motebibra](https://github.com/motebibra)
+- 📧 Email: [fawazalshehri9777@gmail.com](mailto:fawazalshehri9777@gmail.com)
+- 💼 LinkedIn: [fawaz-alshehri](https://www.linkedin.com/in/fawaz-alshehri-758a35323)
+- 🐙 GitHub: [@FawazSami2005](https://github.com/FawazSami2005)
 - 🌍 Live Project: [salonbook.work](http://salonbook.work)
 
 ---
@@ -196,5 +196,5 @@ This project is for educational and showcase purposes — built as a graduation 
 ---
 
 <p align="center">
-  Built with ☕ and a lot of debugging by <strong>Moteb Alburaik</strong> · 2026
+  Built with ☕ and a lot of debugging by <strong>Fawaz Alshehri</strong> · 2026
 </p>
